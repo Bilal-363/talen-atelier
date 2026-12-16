@@ -1,0 +1,186 @@
+/* TALEN ATELIER — Central Brand Config, Garment Catalog & Measurement Matrix.
+ * Edit ATELIER_CONFIG below to plug in your real brand details, pricing, and optional form endpoint.
+ */
+
+export const ATELIER_CONFIG = {
+  brandName: 'TALEN ATELIER',
+  email: 'atelier@talen-atelier.example',
+  phone: '+44 20 7946 0184',
+  address: '14 Redchurch Mews, Shoreditch, London E2 7DP',
+  hours: 'Tue–Sat 10:00–18:30 (Monday private cloth selection)',
+  // Paste a Formspree / backend POST URL here to submit studio bookings live instead of mailto fallback:
+  bookingEndpoint: '',
+};
+
+export const SIZE_MEASUREMENTS = {
+  '46 / S':  { chest: '108 cm', shoulder: '45 cm', sleeve: '63 cm', note: 'True EU 46 / UK 36' },
+  '48 / M':  { chest: '112 cm', shoulder: '47 cm', sleeve: '64.5 cm', note: 'True EU 48 / UK 38' },
+  '50 / L':  { chest: '116 cm', shoulder: '49 cm', sleeve: '66 cm', note: 'True EU 50 / UK 40' },
+  '52 / XL': { chest: '120 cm', shoulder: '51 cm', sleeve: '67.5 cm', note: 'True EU 52 / UK 42' },
+};
+
+export const GARMENTS = [
+  {
+    id: 'mews-coat',
+    chapter: '01 · OUTERWEAR',
+    category: 'wool',
+    railTitle: 'The Mews Double-Faced Coat',
+    lookTitle: 'Look 01 — Charcoal Overcoat',
+    subtitle: '540gsm Biella Virgin Wool · Relaxed Raglan Cut',
+    summary: 'Dropped raglan shoulder in 540gsm brushed virgin wool, hand-split seams, and concealed buffalo horn buttons.',
+    desc: 'Relaxed raglan overcoat hand-split along the seams so zero lining weight pulls against the drape.',
+    image: './assets/img/look-01-coat.webp',
+    alt: 'Structured charcoal double-faced wool overcoat on a bronze stand',
+    releaseNote: 'Studio Release · Made in Small Batch',
+    swatches: [
+      { name: 'Charcoal Wool', hex: '#262523' },
+      { name: 'Oatmeal Melange', hex: '#d8cfc2' },
+    ],
+    specs: [
+      ['Cloth', '540gsm Biella Virgin Wool'],
+      ['Construction', 'Double-faced hand-split seams'],
+      ['Closure', 'Concealed dark buffalo horn'],
+      ['Sizing note', 'Cut with knitwear ease; take true chest size'],
+    ],
+  },
+  {
+    id: 'habotai-overshirt',
+    chapter: '03 · SHIRTING',
+    category: 'silk',
+    railTitle: 'The Habotai Raw Silk Overshirt',
+    lookTitle: 'Look 02 — Ecru Silk Shirting',
+    subtitle: '32-Momme Sand-Washed Silk · Box Pleat Yoke',
+    summary: 'Matte sand-washed heavy silk with mother-of-pearl shanks, curved gusset hems, and topstitched collar stand.',
+    desc: 'Matte sand-washed heavy Habotai overshirt finished with single-needle French seams and trochus pearl shanks.',
+    image: './assets/img/look-02-silk.webp',
+    alt: 'Unbleached ivory raw-silk Habotai overshirt resting beside travertine',
+    releaseNote: 'Studio Release · Made in Small Batch',
+    swatches: [
+      { name: 'Unbleached Ecru', hex: '#f3ede1' },
+      { name: 'Warm Charcoal', hex: '#2f2d2a' },
+    ],
+    specs: [
+      ['Cloth', '32-Momme Japanese Habotai Silk'],
+      ['Finish', 'Sand-washed matte drape'],
+      ['Seam work', 'Single-needle French seams'],
+      ['Buttons', 'Natural trochus mother-of-pearl'],
+    ],
+  },
+  {
+    id: 'barathea-trouser',
+    chapter: '04 · TROUSERS',
+    category: 'wool',
+    railTitle: 'The Double-Pleat Barathea Trouser',
+    lookTitle: 'Look 03 — Espresso Barathea Trouser',
+    subtitle: '360gsm High-Twist Merino · Horn Adjusters',
+    summary: 'High-rise extended waistband with side brass adjusters, deep forward pleats, and full cupro knee lining.',
+    desc: 'High-rise trouser with deep forward pleats, an extended tab waistband, and breathable Bemberg cupro knee lining.',
+    image: './assets/img/look-03-trouser.webp',
+    alt: 'Deep espresso double-pleat barathea trousers with brass side adjusters',
+    releaseNote: 'Studio Release · Complimentary Hemming',
+    swatches: [
+      { name: 'Espresso Barathea', hex: '#342923' },
+      { name: 'Slate Charcoal', hex: '#232426' },
+    ],
+    specs: [
+      ['Cloth', '360gsm High-Twist Merino Barathea'],
+      ['Hardware', 'Brushed brass side-tab adjusters'],
+      ['Lining', 'Breathable Japanese Bemberg cupro'],
+      ['Hemming', 'Complimentary studio pinning & break'],
+    ],
+  },
+  {
+    id: 'terracotta-knit',
+    chapter: '02 · KNITWEAR',
+    category: 'silk',
+    railTitle: 'The Saddle-Shoulder Cashmere Crew',
+    lookTitle: 'Look 04 — Terracotta Cashmere Knit',
+    subtitle: '4-Ply Scottish Cashmere · Saddle Shoulder',
+    summary: 'Four-ply Scottish-spun cashmere knitted on a clean saddle shoulder so collars sit flat beneath structured wool.',
+    desc: 'Four-ply Scottish-spun cashmere crew neck knitted with a sculpted saddle shoulder for effortless layering.',
+    image: './assets/img/look-04-cashmere.webp',
+    alt: 'Folded terracotta 4-ply cashmere knitwear beside wool cloth bolts',
+    releaseNote: 'Studio Release · Dyed to Atelier Shade',
+    swatches: [
+      { name: 'Burnished Terracotta', hex: '#c85228' },
+      { name: 'Raw Undyed Ecru', hex: '#dfd7c8' },
+    ],
+    specs: [
+      ['Yarn', '4-Ply Spun Scottish Cashmere'],
+      ['Shoulder', 'Full-fashioned saddle knit'],
+      ['Colourway', 'Burnished Terracotta (#c85228)'],
+      ['Care', 'Cold hand soak & flat cedar air dry'],
+    ],
+  },
+  {
+    id: 'redchurch-jacket',
+    chapter: '02 · TAILORING',
+    category: 'studio',
+    railTitle: 'The Redchurch Single-Breasted Jacket',
+    lookTitle: 'Look 05 — Atelier Fitting Room',
+    subtitle: 'Hand-basted muslins & chalk pattern archive',
+    summary: 'Soft unpadded shoulder, deep-pleat welt pockets, and high-twist wool pinned directly to your posture in Shoreditch.',
+    desc: 'Inside our Redchurch Mews studio where cloth bolts rest on cedar tables before patterns are basted and pinned.',
+    image: './assets/img/look-05-atelier.webp',
+    alt: 'TALEN ATELIER Shoreditch fitting room in afternoon daylight',
+    releaseNote: 'Private Fitting · Redchurch Mews',
+    swatches: [
+      { name: 'Natural Canvas Toile', hex: '#e9dfd0' },
+      { name: 'Biella Charcoal', hex: '#262523' },
+    ],
+    specs: [
+      ['Studio', '14 Redchurch Mews, Shoreditch'],
+      ['Hours', 'Tue–Sat 10:00–18:30 (Mon private)'],
+      ['Fittings', '30-minute sleeve & hem pinning'],
+      ['Production', 'Numbered small-batch cuts'],
+    ],
+  },
+];
+
+// Capsule rail cards map clean garment order: Coat, Tailoring Study, Silk Shirt, Trouser
+export const CAPSULE_PANELS = [
+  {
+    index: '01',
+    tag: '01 · OUTERWEAR',
+    title: 'The Mews Double-Faced Coat',
+    copy: 'Dropped raglan shoulder in 540gsm brushed virgin wool, hand-split seams, and concealed buffalo horn buttons.',
+    meta: '540gsm Biella Wool · Unlined Hand-Split',
+    image: './assets/img/look-01-coat.webp',
+    alt: 'The Mews Double-Faced Coat on tailoring stand',
+    garmentId: 'mews-coat',
+    swatches: ['#262523', '#d8cfc2'],
+  },
+  {
+    index: '02',
+    tag: '02 · TAILORING',
+    title: 'The Redchurch Single-Breasted Jacket',
+    copy: 'Floating horsehair chest canvas, soft unpadded shoulder, and high-twist wool that releases travel creases overnight.',
+    meta: '340gsm Biella Merino · Full Horsehair Canvas',
+    image: './assets/img/study-coat.webp',
+    alt: 'Hand-basted shoulder and lapel of The Redchurch Jacket',
+    garmentId: 'redchurch-jacket',
+    swatches: ['#1d1c1b', '#e9dfd0'],
+  },
+  {
+    index: '03',
+    tag: '03 · SHIRTING',
+    title: 'The Habotai Raw Silk Overshirt',
+    copy: 'Matte sand-washed heavy silk with trochus mother-of-pearl shanks, French seams, and topstitched collar stand.',
+    meta: '32-Momme Habotai Silk · French Seams',
+    image: './assets/img/look-02-silk.webp',
+    alt: 'The Habotai Raw Silk Overshirt draped on travertine',
+    garmentId: 'habotai-overshirt',
+    swatches: ['#f3ede1', '#2f2d2a'],
+  },
+  {
+    index: '04',
+    tag: '04 · TROUSERS',
+    title: 'The Double-Pleat Barathea Trouser',
+    copy: 'High-rise extended waistband with brushed brass side adjusters, deep forward pleats, and breathable cupro knee lining.',
+    meta: '360gsm High-Twist Barathea · Horn & Brass',
+    image: './assets/img/look-03-trouser.webp',
+    alt: 'The Double-Pleat Barathea Trouser on travertine plinth',
+    garmentId: 'barathea-trouser',
+    swatches: ['#342923', '#232426'],
+  },
+];

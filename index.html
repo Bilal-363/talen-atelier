@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Architectural Tailoring &amp; Silk Shirting | TALEN ATELIER</title>
+  <meta name="description" content="Small-batch wool coats, raw silk shirting, and structured trousers tailored in London from Italian and Japanese cloth. Book a studio fitting.">
+  <link rel="canonical" href="https://talen-atelier.example/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='4' fill='%23f5efe6'/%3E%3Crect x='3' y='3' width='22' height='22' rx='2' fill='none' stroke='%23161514' stroke-width='1.6'/%3E%3Cpath d='M9 10H19M14 10V20' stroke='%23161514' stroke-width='1.6'/%3E%3Ccircle cx='19' cy='18.5' r='2' fill='%23c85228'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Architectural Tailoring &amp; Silk Shirting | TALEN ATELIER">
+  <meta property="og:description" content="Small-batch wool coats, raw silk shirting, and structured trousers tailored in London from Italian and Japanese cloth.">
+  <meta property="og:url" content="https://talen-atelier.example/">
+  <meta property="og:image" content="./assets/img/hero-rail.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>html,body{background:#f5efe6!important;color:#161514}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/img/hero-rail.webp" fetchpriority="high">
+  <link rel="stylesheet" href="./assets/css/core.css">
+  <link rel="stylesheet" href="./assets/css/atelier.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ClothingStore",
+        "@id": "https://talen-atelier.example/#store",
+        "name": "TALEN ATELIER",
+        "url": "https://talen-atelier.example/",
+        "email": "atelier@talen-atelier.example",
+        "telephone": "+44 20 7946 0184",
+        "priceRange": "$$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "14 Redchurch Mews, Shoreditch",
+          "addressLocality": "London",
+          "postalCode": "E2 7DP",
+          "addressCountry": "GB"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "10:00",
+            "closes": "18:30"
+          }
+        ],
+        "sameAs": [
+          "https://instagram.com/talenatelier",
+          "https://pinterest.com/talenatelier"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does sizing run across outerwear and suiting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Coats are cut with room for mid-weight knitwear underneath. Take your normal chest size for an architectural drape, or size down for a closer shoulder."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can sleeves or trouser lengths be adjusted before collection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Trousers arrive unhemmed or finished to your exact break specification during studio fitting or via measurement notes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should high-twist wool and sand-washed silk be cared for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Air coats on wide cedar hangers after wear and steam lightly rather than dry-cleaning frequently. Silk overshirts press best on low steam from the inside."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you hold seasonal archive sales or discounts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Garments are cut in numbered small batches to avoid surplus stock, so pieces remain at one transparent atelier release structure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do private Shoreditch fittings work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Appointments run Tuesday through Saturday by email or phone request, with Monday reserved for bespoke cloth selection."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body style="background:#f5efe6;color:#161514">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="chrome">
+    <a class="brand appear appear--scale" style="--d:.08s" href="#top" aria-label="TALEN ATELIER home">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="24" height="24" rx="2" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M8 9.5H20M14 9.5V20.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+        <circle cx="19.5" cy="18.5" r="2" fill="var(--accent)"/>
+      </svg>
+      <span class="brand-word">TALEN <em>Atelier</em></span>
+    </a>
+
+    <nav class="links" aria-label="Primary">
+      <a class="appear appear--scale" style="--d:.16s" href="#collection">Collection</a>
+      <a class="appear appear--soft" style="--d:.28s" href="#craft">Craft</a>
+      <a class="appear appear--scale" style="--d:.40s" href="#lookbook">Lookbook</a>
+      <a class="appear appear--soft" style="--d:.52s" href="#faq">FAQ</a>
+    </nav>
+
+    <div class="right">
+      <button id="bag-toggle" class="bag-btn appear appear--soft" style="--d:.28s" type="button" aria-haspopup="dialog" aria-controls="bag-drawer" aria-expanded="false">
+        <span>Selection</span>
+        <span id="bag-count" class="bag-count">0</span>
+      </button>
+      <button class="pill pill-sm appear appear--scale" style="--d:.34s" type="button" data-open-fitting>Book a Fitting</button>
+      <button id="burger" type="button" aria-label="Open menu"><i></i><i></i></button>
+    </div>
+  </header>
+
+  <nav id="menu" aria-label="Mobile navigation" aria-hidden="true">
+    <ul>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#craft">Craft</a></li>
+      <li><a href="#lookbook">Lookbook</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><button type="button" class="menu-action" data-open-fitting>Book a Fitting</button></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <!-- A1 · Hero -->
+    <section id="top" class="rig hero" style="--len:900px">
+      <div class="stage">
+        <div class="plate-hero" aria-hidden="true">
+          <img class="plate-img" src="./assets/img/hero-rail.webp" width="1200" height="675" alt="">
+        </div>
+        <div class="fallback" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <p class="eyebrow appear appear--soft" style="--d:.22s">• MERINO WOOL • RAW SILK • HAND PRESSED</p>
+          <h1>
+            <span class="line"><span class="appear appear--mask" style="--d:.42s">Architectural Cloth Tailored</span></span>
+            <span class="line"><span class="appear appear--mask" style="--d:.62s">for <em class="appear appear--em" style="--d:.72s">Unrushed Days.</em></span></span>
+          </h1>
+          <p class="lead appear appear--soft" style="--d:.82s">Structured wool coats, raw silk shirting, and pleated trousers cut in small runs from Italian and Japanese mills.</p>
+          <div class="actions">
+            <a class="pill appear appear--btn" style="--d:.96s" href="#collection">Explore Autumn Collection</a>
+            <a class="ghost appear appear--side" style="--d:1.10s" href="#lookbook">View Lookbook</a>
+          </div>
+        </div>
+
+        <div class="veil" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- A9 · Silhouette Study -->
+    <section id="study" class="rig study" style="--len:900px">
+      <div class="stage">
+        <div class="plate-study" aria-hidden="true">
+          <img src="./assets/img/study-coat.webp" width="1200" height="675" loading="lazy" alt="">
+          <span class="plate-note">Biella 540gsm · Unbleached Horsehair Interlining</span>
+        </div>
+        <div class="study-copy">
+          <p class="eyebrow" data-reveal>SILHOUETTE STUDY</p>
+          <h2 data-reveal data-d="1">Weight That Holds <em>Its Own Line.</em></h2>
+          <p data-reveal data-d="2">Every coat begins on unbleached cotton canvas rather than fused glue. Steam shapes the chest over wooden blocks so the shoulder settles cleanly on the collarbone instead of collapsing after one season.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- A2 · House Principles -->
+    <section id="craft" class="pillars">
+      <header class="sec-head">
+        <p class="eyebrow" data-reveal>HOUSE PRINCIPLES</p>
+        <h2 data-reveal data-d="1">Why Every Seam <em>Stays Clean</em></h2>
+      </header>
+      <div class="pillar-list">
+        <article class="pillar-row" data-reveal data-d="1">
+          <span class="pillar-num">01</span>
+          <h3>Full-Canvas Chest</h3>
+          <p>Floating horsehair interlining allows the lapel to roll naturally and mould to your posture over years of wear.</p>
+        </article>
+        <article class="pillar-row" data-reveal data-d="2">
+          <span class="pillar-num">02</span>
+          <h3>Single-Mill Cloth</h3>
+          <p>High-twist Biella merino and unbleached Habotai silk woven exclusively for weight, breathability, and drape recovery.</p>
+        </article>
+        <article class="pillar-row" data-reveal data-d="3">
+          <span class="pillar-num">03</span>
+          <h3>Bound Interior Seams</h3>
+          <p>Uncovered overlock stitching never touches skin. Inside seams are piped in cupro twill or closed with French stitching.</p>
+        </article>
+        <article class="pillar-row" data-reveal data-d="4">
+          <span class="pillar-num">04</span>
+          <h3>Measured Small Runs</h3>
+          <p>Each garment pattern is graded and numbered by hand in Shoreditch with zero seasonal clearance overproduction.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- A3 · Sticky Horizontal Capsule Rail -->
+    <section id="collection" class="rig rail" style="--len:2200px">
+      <div class="stage">
+        <header class="rail-head">
+          <div>
+            <p class="eyebrow" data-reveal>AUTUMN / WINTER CAPSULE</p>
+            <h2 data-reveal data-d="1">Four Silhouettes, <em>One Cut Language</em></h2>
+          </div>
+          <div class="rail-controls">
+            <div class="rail-nav" role="tablist" aria-label="Jump to capsule silhouette">
+              <button type="button" class="rail-jump is-active" data-rail-jump="0">01 Coat</button>
+              <button type="button" class="rail-jump" data-rail-jump="1">02 Jacket</button>
+              <button type="button" class="rail-jump" data-rail-jump="2">03 Shirt</button>
+              <button type="button" class="rail-jump" data-rail-jump="3">04 Trouser</button>
+            </div>
+            <div class="rail-bar" aria-hidden="true"><i></i></div>
+          </div>
+        </header>
+        <div id="capsule-track" class="track">
+          <!-- Populated cleanly from catalog.js so gallery & rail stay synchronized; static fallback preserved if JS off -->
+          <article class="panel">
+            <div class="panel-body">
+              <span class="panel-idx" aria-hidden="true">01</span>
+              <p class="panel-tag">01 · OUTERWEAR</p>
+              <h3>The Mews Double-Faced Coat</h3>
+              <p>Dropped raglan shoulder in 540gsm brushed virgin wool, hand-split seams, and concealed buffalo horn buttons.</p>
+              <p class="panel-meta">540gsm Biella Wool · Unlined Hand-Split</p>
+              <div class="panel-foot">
+                <div class="swatch-row" aria-label="Available shades">
+                  <span class="swatch-dot" style="--sw:#262523" title="Charcoal Wool"></span>
+                  <span class="swatch-dot" style="--sw:#d8cfc2" title="Oatmeal Melange"></span>
+                </div>
+                <button type="button" class="panel-cta" data-open-garment="mews-coat">Inspect &amp; Size →</button>
+              </div>
+            </div>
+            <div class="panel-media">
+              <img src="./assets/img/look-01-coat.webp" width="1152" height="864" loading="lazy" alt="The Mews Double-Faced Coat on tailoring stand">
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-body">
+              <span class="panel-idx" aria-hidden="true">02</span>
+              <p class="panel-tag">02 · TAILORING</p>
+              <h3>The Redchurch Single-Breasted Jacket</h3>
+              <p>Floating horsehair chest canvas, soft unpadded shoulder, and high-twist wool that releases travel creases overnight.</p>
+              <p class="panel-meta">340gsm Biella Merino · Full Horsehair Canvas</p>
+              <div class="panel-foot">
+                <div class="swatch-row" aria-label="Available shades">
+                  <span class="swatch-dot" style="--sw:#1d1c1b" title="Biella Charcoal"></span>
+                  <span class="swatch-dot" style="--sw:#e9dfd0" title="Natural Canvas Toile"></span>
+                </div>
+                <button type="button" class="panel-cta" data-open-garment="redchurch-jacket">Inspect &amp; Size →</button>
+              </div>
+            </div>
+            <div class="panel-media">
+              <img src="./assets/img/study-coat.webp" width="1200" height="675" loading="lazy" alt="Hand-basted shoulder and lapel of The Redchurch Jacket">
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-body">
+              <span class="panel-idx" aria-hidden="true">03</span>
+              <p class="panel-tag">03 · SHIRTING</p>
+              <h3>The Habotai Raw Silk Overshirt</h3>
+              <p>Matte sand-washed heavy silk with trochus mother-of-pearl shanks, French seams, and topstitched collar stand.</p>
+              <p class="panel-meta">32-Momme Habotai Silk · French Seams</p>
+              <div class="panel-foot">
+                <div class="swatch-row" aria-label="Available shades">
+                  <span class="swatch-dot" style="--sw:#f3ede1" title="Unbleached Ecru"></span>
+                  <span class="swatch-dot" style="--sw:#2f2d2a" title="Warm Charcoal"></span>
+                </div>
+                <button type="button" class="panel-cta" data-open-garment="habotai-overshirt">Inspect &amp; Size →</button>
+              </div>
+            </div>
+            <div class="panel-media">
+              <img src="./assets/img/look-02-silk.webp" width="1152" height="864" loading="lazy" alt="The Habotai Raw Silk Overshirt draped on travertine">
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-body">
+              <span class="panel-idx" aria-hidden="true">04</span>
+              <p class="panel-tag">04 · TROUSERS</p>
+              <h3>The Double-Pleat Barathea Trouser</h3>
+              <p>High-rise extended waistband with brushed brass side adjusters, deep forward pleats, and breathable cupro knee lining.</p>
+              <p class="panel-meta">360gsm High-Twist Barathea · Horn &amp; Brass</p>
+              <div class="panel-foot">
+                <div class="swatch-row" aria-label="Available shades">
+                  <span class="swatch-dot" style="--sw:#342923" title="Espresso Barathea"></span>
+                  <span class="swatch-dot" style="--sw:#232426" title="Slate Charcoal"></span>
+                </div>
+                <button type="button" class="panel-cta" data-open-garment="barathea-trouser">Inspect &amp; Size →</button>
+              </div>
+            </div>
+            <div class="panel-media">
+              <img src="./assets/img/look-03-trouser.webp" width="1152" height="864" loading="lazy" alt="The Double-Pleat Barathea Trouser on travertine plinth">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- A28 · Editorial Gallery Lookbook -->
+    <section id="lookbook" class="editorial-gallery">
+      <header class="sec-head gal-head">
+        <div>
+          <p class="eyebrow" data-reveal>EDITORIAL LOOKBOOK</p>
+          <h2 data-reveal data-d="1">Captured in <em>Daylight and Wool</em></h2>
+        </div>
+        <div class="gal-filters" role="group" aria-label="Filter lookbook">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All Looks</button>
+          <button type="button" class="filter-chip" data-filter="wool" aria-pressed="false">Wool &amp; Tailoring</button>
+          <button type="button" class="filter-chip" data-filter="silk" aria-pressed="false">Silk &amp; Knitwear</button>
+          <button type="button" class="filter-chip" data-filter="studio" aria-pressed="false">Studio Archive</button>
+        </div>
+      </header>
+      <div class="gallery" data-filtered="false">
+        <button type="button" class="gal-item g1" data-cat="wool" data-garment-id="mews-coat" data-reveal data-d="1">
+          <img src="./assets/img/look-01-coat.webp" width="1152" height="864" loading="lazy" alt="Look 01: Charcoal virgin wool coat on bronze atelier stand">
+          <span class="gal-badge" aria-hidden="true">Inspect &amp; Size</span>
+          <span class="gal-cap">
+            <strong>Look 01 — Charcoal Overcoat</strong>
+            <span>540gsm Biella Virgin Wool · Relaxed Raglan Cut</span>
+          </span>
+        </button>
+        <button type="button" class="gal-item g2" data-cat="silk" data-garment-id="habotai-overshirt" data-reveal data-d="2">
+          <img src="./assets/img/look-02-silk.webp" width="1152" height="864" loading="lazy" alt="Look 02: Ecru sand-washed Habotai silk overshirt">
+          <span class="gal-badge" aria-hidden="true">Inspect &amp; Size</span>
+          <span class="gal-cap">
+            <strong>Look 02 — Ecru Silk Shirting</strong>
+            <span>32-Momme Sand-Washed Silk · Box Pleat Yoke</span>
+          </span>
+        </button>
+        <button type="button" class="gal-item g3" data-cat="wool" data-garment-id="barathea-trouser" data-reveal data-d="3">
+          <img src="./assets/img/look-03-trouser.webp" width="1152" height="864" loading="lazy" alt="Look 03: Espresso barathea wool double-pleat trouser">
+          <span class="gal-badge" aria-hidden="true">Inspect &amp; Size</span>
+          <span class="gal-cap">
+            <strong>Look 03 — Espresso Barathea Trouser</strong>
+            <span>360gsm High-Twist Merino · Horn Adjusters</span>
+          </span>
+        </button>
+        <button type="button" class="gal-item g4" data-cat="silk" data-garment-id="terracotta-knit" data-reveal data-d="4">
+          <img src="./assets/img/look-04-cashmere.webp" width="1200" height="675" loading="lazy" alt="Look 04: Folded terracotta 4-ply cashmere knitwear">
+          <span class="gal-badge" aria-hidden="true">Inspect &amp; Size</span>
+          <span class="gal-cap">
+            <strong>Look 04 — Terracotta Cashmere Knit</strong>
+            <span>4-Ply Scottish Cashmere · Saddle Shoulder</span>
+          </span>
+        </button>
+        <button type="button" class="gal-item g5" data-cat="studio" data-garment-id="redchurch-jacket" data-reveal data-d="5">
+          <img src="./assets/img/look-05-atelier.webp" width="1200" height="675" loading="lazy" alt="Look 05: TALEN ATELIER Shoreditch fitting room">
+          <span class="gal-badge" aria-hidden="true">Studio Details</span>
+          <span class="gal-cap">
+            <strong>Look 05 — Atelier Fitting Room</strong>
+            <span>Hand-basted muslins &amp; chalk pattern archive</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- A5 · Process Spine -->
+    <section id="process" class="rig spine-rig" style="--len:1200px">
+      <div class="stage">
+        <header class="sec-head">
+          <p class="eyebrow" data-reveal>FROM BOLT TO FITTING</p>
+          <h2 data-reveal data-d="1">How One Garment <em>Takes Shape</em></h2>
+        </header>
+        <div class="spine-wrap">
+          <div class="spine" aria-hidden="true"></div>
+          <ol class="spine-steps">
+            <li class="spine-step is-active">
+              <h3>01 · Cloth Resting</h3>
+              <p>Bolts unroll onto cedar tables for forty-eight hours so natural tension settles before chalk ever marks the wool.</p>
+            </li>
+            <li class="spine-step">
+              <h3>02 · Hand Cutting</h3>
+              <p>Each panel is sheared individually with weighted brass shears to align stripe, twill, and grainline.</p>
+            </li>
+            <li class="spine-step">
+              <h3>03 · Steam Moulding</h3>
+              <p>Collar stands and sleeve heads are curved under dry iron press rather than forced flat by machine.</p>
+            </li>
+            <li class="spine-step">
+              <h3>04 · Private Pinning</h3>
+              <p>Final sleeve pitch and trouser break are pinned to your stance during a thirty-minute Shoreditch studio appointment.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4 · Material Standards Ladder -->
+    <section id="standards" class="ladder">
+      <header class="sec-head">
+        <p class="eyebrow" data-reveal>MATERIAL STANDARDS</p>
+        <h2 data-reveal data-d="1">Every Detail Is <em>Verifiable</em></h2>
+      </header>
+      <ul class="ladder-list">
+        <li class="ladder-row">Interlining — <em>Unfused Horsehair Canvas</em></li>
+        <li class="ladder-row">Hardware — <em>Natural Horn &amp; Trochus Shell</em></li>
+        <li class="ladder-row">Seam Work — <em>Cupro-Piped &amp; French Seamed</em></li>
+        <li class="ladder-row">Alterations — <em>Complimentary Studio Hemming</em></li>
+      </ul>
+    </section>
+
+    <!-- A8 · FAQ Accordion -->
+    <section id="faq" class="faq">
+      <header class="sec-head">
+        <p class="eyebrow" data-reveal>QUESTIONS</p>
+        <h2 data-reveal data-d="1">Sizing, Cloth &amp; <em>Appointments</em></h2>
+      </header>
+      <div class="faq-list">
+        <details>
+          <summary><span>How does sizing run across outerwear and suiting?</span><span class="faq-glyph" aria-hidden="true">+</span></summary>
+          <div class="faq-body"><div><p>Coats are cut with room for mid-weight knitwear underneath. Take your normal chest size for an architectural drape, or size down for a closer shoulder.</p></div></div>
+        </details>
+        <details>
+          <summary><span>Can sleeves or trouser lengths be adjusted before collection?</span><span class="faq-glyph" aria-hidden="true">+</span></summary>
+          <div class="faq-body"><div><p>Yes. Trousers arrive unhemmed or finished to your exact break specification during studio fitting or via measurement notes.</p></div></div>
+        </details>
+        <details>
+          <summary><span>How should high-twist wool and sand-washed silk be cared for?</span><span class="faq-glyph" aria-hidden="true">+</span></summary>
+          <div class="faq-body"><div><p>Air coats on wide cedar hangers after wear and steam lightly rather than dry-cleaning frequently. Silk overshirts press best on low steam from the inside.</p></div></div>
+        </details>
+        <details>
+          <summary><span>Do you hold seasonal archive sales or discounts?</span><span class="faq-glyph" aria-hidden="true">+</span></summary>
+          <div class="faq-body"><div><p>No. Garments are cut in numbered small batches to avoid surplus stock, so pieces remain at one transparent atelier release structure.</p></div></div>
+        </details>
+        <details>
+          <summary><span>How do private Shoreditch fittings work?</span><span class="faq-glyph" aria-hidden="true">+</span></summary>
+          <div class="faq-body"><div><p>Appointments run Tuesday through Saturday by email or phone request, with Monday reserved for bespoke cloth selection.</p></div></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- A11 · Final CTA -->
+    <section id="fitting" class="final-cta">
+      <p class="eyebrow" data-reveal>SHOREDITCH STUDIO</p>
+      <h2 data-reveal data-d="1">Step Into the <em>Cloth in Person</em></h2>
+      <p class="lead" data-reveal data-d="2">Handle the winter wool bolts, try the core blocks, and pin sleeve length in our London studio.</p>
+      <div class="actions" data-reveal data-d="3">
+        <button class="pill" type="button" data-open-fitting>Request an Appointment</button>
+        <a class="ghost" href="mailto:atelier@talen-atelier.example?subject=Atelier%20Enquiry">Write to the Atelier</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <a class="brand" href="#top" aria-label="TALEN ATELIER home">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="2" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M8 9.5H20M14 9.5V20.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            <circle cx="19.5" cy="18.5" r="2" fill="var(--accent)"/>
+          </svg>
+          <span class="brand-word">TALEN <em>Atelier</em></span>
+        </a>
+        <p class="foot-brand-note">Small-batch architectural tailoring crafted in London.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Index</h3>
+        <ul>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#craft">Craft Standards</a></li>
+          <li><a href="#lookbook">Lookbook</a></li>
+          <li><a href="#faq">Sizing &amp; Care</a></li>
+          <li><button type="button" class="foot-link-btn" data-open-fitting>Private Fitting</button></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Shoreditch Atelier</h3>
+        <ul>
+          <li>14 Redchurch Mews, London E2 7DP</li>
+          <li><a href="mailto:atelier@talen-atelier.example">atelier@talen-atelier.example</a></li>
+          <li><a href="tel:+442079460184">+44 20 7946 0184</a></li>
+          <li>Tue–Sat 10:00–18:30</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 TALEN ATELIER</span>
+      <span>Static studio showcase — selections save locally and prepare an itemized email or endpoint request.</span>
+    </div>
+  </footer>
+
+  <!-- A27 · Lookbook & Garment Sizing Modal -->
+  <div id="lookbook-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close look details">×</button>
+      <div class="modal-media">
+        <img id="modal-img" src="./assets/img/look-01-coat.webp" width="1152" height="864" alt="">
+      </div>
+      <div class="modal-copy">
+        <div class="modal-top-meta">
+          <p id="modal-release" class="eyebrow">ARCHIVE GARMENT NOTE</p>
+        </div>
+        <h3 id="modal-title">Look 01</h3>
+        <p id="modal-desc"></p>
+
+        <div class="modal-config">
+          <div class="config-block">
+            <span class="config-label">Shade: <strong id="modal-shade-name">Charcoal Wool</strong></span>
+            <div id="modal-swatches" class="swatch-row" role="group" aria-label="Select shade"></div>
+          </div>
+
+          <div class="config-block">
+            <div class="config-head">
+              <span class="config-label">Tailoring Size</span>
+              <button id="size-guide-btn" class="text-btn" type="button" aria-expanded="false" aria-controls="size-guide-box">Size Guide</button>
+            </div>
+            <div id="modal-sizes" class="size-row" role="group" aria-label="Select tailoring size">
+              <button type="button" class="size-pill" data-size="46 / S" aria-pressed="false">46 / S</button>
+              <button type="button" class="size-pill is-active" data-size="48 / M" aria-pressed="true">48 / M</button>
+              <button type="button" class="size-pill" data-size="50 / L" aria-pressed="false">50 / L</button>
+              <button type="button" class="size-pill" data-size="52 / XL" aria-pressed="false">52 / XL</button>
+            </div>
+            <div id="size-guide-box" class="size-guide" hidden></div>
+          </div>
+        </div>
+
+        <ul id="modal-specs" class="modal-specs"></ul>
+
+        <div class="modal-actions">
+          <button id="modal-add-bag" class="pill pill-sm" type="button">Add to Selection</button>
+          <button id="modal-book-btn" class="ghost ghost-sm" type="button">Request Studio Fitting</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A27 · Atelier Selection Drawer -->
+  <div id="bag-drawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="bag-title" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow">PRIVATE TRY-ON LIST</p>
+          <h3 id="bag-title">Studio Selection</h3>
+        </div>
+        <button id="bag-close" class="modal-close drawer-close" type="button" aria-label="Close selection drawer">×</button>
+      </div>
+      <div id="bag-items" class="bag-items"></div>
+      <div id="bag-foot" class="drawer-foot">
+        <p class="drawer-note">Selections stay saved in your browser. Submit your list to reserve cloth and fitting times in Shoreditch.</p>
+        <div class="drawer-actions">
+          <button id="bag-to-fitting" class="pill pill-sm" type="button">Proceed to Studio Request</button>
+          <button id="bag-copy" class="ghost ghost-sm" type="button">Copy Summary</button>
+        </div>
+        <p id="bag-status" class="status-msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- A27 · Studio Appointment & Enquiry Modal -->
+  <div id="fitting-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fitting-title" hidden>
+    <div class="modal-panel modal-panel--form">
+      <button id="fitting-close" class="modal-close" type="button" aria-label="Close appointment form">×</button>
+      <div class="form-wrap">
+        <p class="eyebrow">SHOREDITCH ATELIER · 14 REDCHURCH MEWS</p>
+        <h3 id="fitting-title">Private Fitting &amp; Cloth Enquiry</h3>
+        <p class="form-intro">Request a thirty-minute fitting, bespoke cloth viewing, or sizing guidance on your selected garments.</p>
+
+        <form id="fitting-form" class="atelier-form" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="f-type">Appointment Type</label>
+              <select id="f-type" name="type">
+                <option value="Private Shoreditch Fitting">Private Shoreditch Fitting</option>
+                <option value="Bespoke Cloth Consultation">Bespoke Cloth Consultation</option>
+                <option value="Selection Order &amp; Sizing Enquiry">Selection Order &amp; Sizing Enquiry</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-day">Preferred Window</label>
+              <select id="f-day" name="window">
+                <option value="Tue–Fri · 10:00–18:30">Tue–Fri · 10:00–18:30</option>
+                <option value="Saturday · 10:00–18:30">Saturday · 10:00–18:30</option>
+                <option value="Monday · Private Studio Slot">Monday · Private Studio Slot</option>
+                <option value="Remote Sizing &amp; Dispatch">Remote Sizing &amp; Dispatch</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="f-name">Full Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Jordan Ellis">
+            </div>
+            <div class="field">
+              <label for="f-email">Email Address</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@domain.com">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-notes">Selected Garments &amp; Sizing Notes</label>
+            <textarea id="f-notes" name="notes" rows="3" placeholder="Chest size, preferred trouser break, or specific garments you would like prepared."></textarea>
+          </div>
+
+          <p id="f-error" class="form-error" role="alert" hidden></p>
+
+          <div class="modal-actions">
+            <button id="f-submit" class="pill pill-sm" type="submit">Prepare Atelier Request</button>
+            <button id="f-reset" class="ghost ghost-sm" type="button">Clear</button>
+          </div>
+        </form>
+
+        <div id="f-receipt" class="form-receipt" hidden>
+          <p class="eyebrow">REQUEST PREPARED · REF <span id="f-ref">TA-2026</span></p>
+          <p class="receipt-note">No backend server is attached yet. Copy your itemized request or open it in your mail client to dispatch directly to the studio.</p>
+          <pre id="f-summary" class="receipt-pre"></pre>
+          <div class="modal-actions">
+            <a id="f-mailto" class="pill pill-sm" href="#">Open in Mail Client</a>
+            <button id="f-copy-receipt" class="ghost ghost-sm" type="button">Copy Request</button>
+            <button id="f-back-edit" class="text-btn" type="button">Edit Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="live-toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./assets/js/page.home.js"></script>
+</body>
+</html>
